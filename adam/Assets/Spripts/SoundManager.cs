@@ -7,10 +7,7 @@ using UnityEngine.UI;
 public class SoundManager : MonoBehaviour
 {
 
-    public static SoundManager sndMan;
-    private AudioSource audioSrc;
-    private AudioClip[] coinSounds;
-    private int randomCoinSound;
+    
 
     [SerializeField] Image soundOnIcon;
     [SerializeField] Image soundOffIcon;
@@ -19,9 +16,7 @@ public class SoundManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        sndMan = this;
-        audioSrc = GetComponent<AudioSource>();
-        coinSounds = Resources.LoadAll<AudioClip>("CoinSounds");
+      
 
         if (!PlayerPrefs.HasKey("muted"))
         {
@@ -38,11 +33,7 @@ public class SoundManager : MonoBehaviour
 
     }
 
-    public void PlayCoinSound()
-    {
-        randomCoinSound = Random.Range(0, 5);
-        audioSrc.PlayOneShot(coinSounds[randomCoinSound]);
-    }
+   
 
     public void OnButtonPress()
     {

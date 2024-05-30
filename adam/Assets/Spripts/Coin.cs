@@ -5,13 +5,13 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     [SerializeField] float turnSpeed = 90f;
-    public AudioSource coinSound;
+    //public AudioSource coinSound;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.GetComponent<Obstacle>() != null)
         {
-            coinSound.Play();
+            //coinSound.Play();
             Destroy(gameObject);
             return;
         }
@@ -21,8 +21,10 @@ public class Coin : MonoBehaviour
             return;
         }
 
-        GameManager.inst.IncrementScore();
-
+        if (GameManager.inst != null)
+        {
+            GameManager.inst.IncrementScore();
+        }
         Destroy(gameObject);
 
     }

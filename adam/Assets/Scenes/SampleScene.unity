@@ -856,6 +856,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 534015039636409842, guid: 35e2c45f7a78df04c9d880d5dedb19ad, type: 3}
+      propertyPath: coinSound
+      value: 
+      objectReference: {fileID: 927599327}
     - target: {fileID: 3400411509374991064, guid: 35e2c45f7a78df04c9d880d5dedb19ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
