@@ -21,10 +21,9 @@ public class Coin : MonoBehaviour
             return;
         }
 
-        if (GameManager.inst != null)
-        {
+       
             GameManager.inst.IncrementScore();
-        }
+        
         Destroy(gameObject);
 
     }

@@ -197,7 +197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scoreText: {fileID: 0}
-  highscoreText: {fileID: 1958169361}
+  highscoreText: {fileID: 0}
   playerMovement: {fileID: 0}
 --- !u!4 &496856617
 Transform:
