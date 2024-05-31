@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
         if (highscore < score)
         {
             PlayerPrefs.SetInt("highscore", score);
+            Debug.Log($"New highscore: {score}. Updating leaderboard with username: {PlayerPrefs.GetString("Username")}");
             leaderboard.SetEntry(PlayerPrefs.GetString("Username"), score);
         }
 

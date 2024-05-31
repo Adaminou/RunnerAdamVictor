@@ -22,6 +22,8 @@ public class InputController : MonoBehaviour
         }
         playerName.text = PlayerPrefs.GetString("Username");
         submitButton.onClick.AddListener(() => SaveName());
+        Debug.Log($"Username set to: {playerName.text}");
+
 
     }
 
@@ -32,6 +34,8 @@ public class InputController : MonoBehaviour
             PlayerPrefs.SetString("Username", inputField.text);
             playerName.text = PlayerPrefs.GetString("Username");
             inputField.text = "";
+            Debug.Log($"Username updated to: {playerName.text}");
+
 
         }
         else

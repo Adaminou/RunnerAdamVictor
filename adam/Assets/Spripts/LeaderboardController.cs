@@ -40,6 +40,8 @@ public class LeaderBoardController : MonoBehaviour
                 scores[i].text = entries[i].Score.ToString();
 
             }
+            Debug.Log("Entries loaded into the leaderboard.");
+
 
 
         });
@@ -52,7 +54,13 @@ public class LeaderBoardController : MonoBehaviour
         {
             if (isSuccessful)
             {
+                Debug.Log("Entry uploaded successfully. Reloading entries.");
+
                 LoadEntries();
+            }
+            else
+            {
+                Debug.LogError("Failed to upload entry.");
             }
 
         });
