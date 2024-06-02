@@ -898,9 +898,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 092394080ee18ab4886d3991e7d89b23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scoreText: {fileID: 1404487951}
+  scoreText: {fileID: 0}
   highscoreText: {fileID: 0}
   playerMovement: {fileID: 0}
+  leaderboard: {fileID: 0}
 --- !u!114 &1404487951
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1077,6 +1078,7 @@ MonoBehaviour:
   scoreText: {fileID: 1404487951}
   highscoreText: {fileID: 0}
   playerMovement: {fileID: 398799831}
+  leaderboard: {fileID: 0}
 --- !u!4 &1427295739
 Transform:
   m_ObjectHideFlags: 0

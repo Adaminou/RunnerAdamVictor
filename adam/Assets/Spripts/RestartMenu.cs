@@ -7,11 +7,13 @@ public class RestartMenu : MonoBehaviour
 {
     public void Restart()
     {
+        PlayerPrefs.SetInt("score", 0);
         SceneManager.LoadScene("SampleScene");
     }
 
     public void MainMenu()
     {
+        PlayerPrefs.SetInt("score", 0);
         SceneManager.LoadScene("Menu");
     }
 }

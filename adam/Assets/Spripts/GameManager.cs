@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] PlayerMovement playerMovement;
 
-    private LeaderBoardController leaderboard;
+    [SerializeField] private LeaderBoardController leaderboard;
 
     private void Awake()
     {
@@ -25,23 +25,21 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        leaderboard = FindObjectOfType<LeaderBoardController>();
-
+        score = PlayerPrefs.GetInt("score", 0);
         highscore = PlayerPrefs.GetInt("highscore", 0);
         scoreText.text = "Score: " + score.ToString();
         highscoreText.text = "HighScore: " + highscore.ToString();
-
     }
 
     public void IncrementScore()
     {
         score += 1;
         scoreText.text = "Score: " + score.ToString();
+        PlayerPrefs.SetInt("score", score);
         if (highscore < score)
         {
             PlayerPrefs.SetInt("highscore", score);
             Debug.Log($"New highscore: {score}. Updating leaderboard with username: {PlayerPrefs.GetString("Username")}");
-            leaderboard.SetEntry(PlayerPrefs.GetString("Username"), score);
         }
 
         playerMovement.speed += playerMovement.speedIncreasePerPoint;
