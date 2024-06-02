@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using Dan.Main;
 
 public class InputController : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class InputController : MonoBehaviour
     public TextMeshProUGUI playerName;
     
     private string[] randomNames = 
-        { "Adam", "Abdel", "Mohammed", "Yassin", "Omar", "Mehdi", "Arbi", "Emir", "Abdoul" };
+        { "Adam", "Anton", "Alexander", "Mark", "Axel", "Jeremy", "David", "Arthur", "Abdoul" };
     
     private void Start()
     {
@@ -20,7 +21,7 @@ public class InputController : MonoBehaviour
         {
             PlayerPrefs.SetString("Username", randomNames[Random.Range(0, randomNames.Length)]);
         }
-        playerName.text = PlayerPrefs.GetString("Username");
+        playerName.text = PlayerPrefs.GetString("Username");   
         submitButton.onClick.AddListener(() => SaveName());
         Debug.Log($"Username set to: {playerName.text}");
 
@@ -34,7 +35,9 @@ public class InputController : MonoBehaviour
             PlayerPrefs.SetString("Username", inputField.text);
             playerName.text = PlayerPrefs.GetString("Username");
             inputField.text = "";
-            Debug.Log($"Username updated to: {playerName.text}");
+            PlayerPrefs.SetInt("highscore", 0);
+            LeaderboardCreator.ResetPlayer();
+
 
 
         }
